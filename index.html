@@ -358,7 +358,7 @@ footer img{height:56px;width:auto}
   <div class="wrap">
     <div class="head"><span class="eyebrow">How it works</span><h2>From sign-up to stage</h2></div>
     <ol class="steps">
-      <li><h3>Pick a plan</h3><p>Pay online in under 2 minutes. Coaching and prep start with a 15-minute call.</p></li>
+      <li><h3>Pick a plan</h3><p>Send the form in under 2 minutes. Coach Nick sends your secure payment link within 24 hours. Coaching and prep start with a 15-minute call.</p></li>
       <li><h3>Tell us about you</h3><p>Goals, stats, food likes, injuries, schedule, plus front, side and back photos.</p></li>
       <li><h3>Get your plan</h3><p>Your meal and training plans in the BBN template, within 48 hours.</p></li>
       <li><h3>Check in &amp; adjust</h3><p>Coaching clients check in every Monday. We adjust until you're stage-ready.</p></li>
@@ -402,11 +402,11 @@ footer img{height:56px;width:auto}
 
 <section id="team" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><span class="eyebrow">The team</span><h2>BBN competitors</h2><p class="lead">Coached by BBN, on stage in BBN. Three more athletes compete later this season.</p></div>
+    <div class="head"><span class="eyebrow">The team</span><h2>BBN competitors</h2><p class="lead">Coached by BBN, on stage in BBN. Three BBN-coached competitors, three different NPC shows, and every one of them placed 2nd.</p></div>
     <div class="team">
-      <div class="athlete"><div class="ph">GH</div><div><h3>Gillian Hall</h3><p>BBN competitor · placings + photo coming</p></div></div>
-      <div class="athlete"><div class="ph">CC</div><div><h3>Christy Curich</h3><p>BBN competitor · placings + photo coming</p></div></div>
-      <div class="athlete"><div class="ph">EF</div><div><h3>Elizabeth Flores</h3><p>BBN competitor · placings + photo coming</p></div></div>
+      <div class="athlete"><div class="ph">3</div><div><h3>Competitors coached</h3><p>Prepped start to finish by Coach Nick</p></div></div>
+      <div class="athlete"><div class="ph">3</div><div><h3>Different NPC shows</h3><p>Each one brought to the stage ready</p></div></div>
+      <div class="athlete"><div class="ph">2nd</div><div><h3>Every one placed 2nd</h3><p>3 for 3 on the podium</p></div></div>
     </div>
   </div>
 </section>
@@ -474,7 +474,7 @@ footer img{height:56px;width:auto}
     <div>
       <span class="eyebrow">Start your prep</span>
       <h2 style="margin-top:10px">Your stage starts here.</h2>
-      <p class="lead">Pick a plan, tell us about you, and pay. One-time plans arrive within 48 hours. Coaching and prep start with a 15-minute call with Coach Nick.</p>
+      <p class="lead">Pick a plan and tell us about you. Coach Nick sends your secure payment link within 24 hours. One-time plans arrive within 48 hours. Coaching and prep start with a 15-minute call with Coach Nick.</p>
       <div class="faq">
         <details><summary>Do I have to compete?</summary><p>No. Plenty of BBN clients train to look and feel like competitors without stepping on stage.</p></details>
         <details><summary>Online or in person?</summary><p>Plans and coaching are fully online. Posing sessions can be in person in Tampa or by video.</p></details>
@@ -509,7 +509,7 @@ footer img{height:56px;width:auto}
         </label>
       </div>
       <label for="about">Food likes, injuries, schedule<textarea id="about" placeholder="Example: train 5 days, 6 AM. No dairy. Old shoulder injury."></textarea></label>
-      <div class="total"><span>Today</span><b id="total">$450</b></div>
+      <div class="total"><span>Price</span><b id="total">$450</b></div>
       <button class="btn" type="submit">Send my sign-up</button>
       <div class="done" id="done" hidden>Got it! Coach Nick will reach out within 24 hours with your secure payment link and to set up your start. Questions? DM <b>@bbnathletics1970</b> on Instagram.</div>
       <div class="done" id="fail" hidden>That didn't go through. Please email <b>bbnathletics1970@gmail.com</b> or DM <b>@bbnathletics1970</b> on Instagram and we'll get you started.</div>
@@ -534,6 +534,7 @@ footer img{height:56px;width:auto}
   function upd(){var o=sel.options[sel.selectedIndex], p=+o.dataset.price, m=/month/.test(o.text);total.textContent=p?('$'+p+(m?' / mo':'')):'Free';}
   sel.addEventListener('change',upd); upd();
   document.querySelectorAll('[data-plan]').forEach(function(a){a.addEventListener('click',function(){sel.value=a.dataset.plan;upd();});});
+  var qp=new URLSearchParams(location.search).get('plan');for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===qp){sel.selectedIndex=i;upd();}}
   var LEAD_URL='https://script.google.com/macros/s/AKfycbzKznbP2yjACjjuVdztB70Og3NZNtzBMW-WpzbXYjRBQafvEydPCiyAR1lkh-llV0MQ/exec';
   var form=document.getElementById('signupForm');
   form.addEventListener('submit',function(e){e.preventDefault();
